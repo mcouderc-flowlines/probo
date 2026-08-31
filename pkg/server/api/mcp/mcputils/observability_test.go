@@ -86,6 +86,7 @@ func TestObservabilityMiddlewareSuccessUsesVerifiedIdentity(t *testing.T) {
 	secondAttrs := stringAttributes(spans[1])
 
 	assert.Equal(t, trace.SpanKindServer, spans[0].SpanKind())
+	assert.Equal(t, codes.Ok, spans[0].Status().Code)
 	assert.Equal(t, "execute_tool listOrganizations", spans[0].Name())
 	assert.Equal(t, "execute_tool", firstAttrs["gen_ai.operation.name"])
 	assert.Equal(t, "listOrganizations", firstAttrs["gen_ai.tool.name"])

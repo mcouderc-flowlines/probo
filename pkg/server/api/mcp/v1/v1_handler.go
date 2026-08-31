@@ -96,7 +96,7 @@ func NewMux(
 	mcpServer.AddReceivingMiddleware(mcputils.ListToolsCacheMiddleware(5 * time.Minute))
 	mcpServer.AddReceivingMiddleware(mcputils.ObservabilityMiddleware(
 		tracerProvider,
-		"Probo MCP Server",
+		"probo",
 		toolInputSchemas,
 	))
 

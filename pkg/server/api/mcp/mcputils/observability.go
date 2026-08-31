@@ -116,6 +116,8 @@ func ObservabilityMiddleware(
 				if callResult.IsError {
 					span.SetAttributes(attribute.String("error.type", "mcp.tool_error"))
 					span.SetStatus(codes.Error, "")
+				} else if callErr == nil {
+					span.SetStatus(codes.Ok, "")
 				}
 			}
 
