@@ -27,6 +27,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"go.gearno.de/kit/log"
+	"go.opentelemetry.io/otel/trace"
 	mcpgenmcp "go.probo.inc/mcpgen/mcp"
 	"go.probo.inc/probo/pkg/accessreview"
 	"go.probo.inc/probo/pkg/baseurl"
@@ -62,6 +63,7 @@ func NewMux(
 	tokenSecret string,
 	fileManagerSvc *filemanager.Service,
 	baseURL *baseurl.BaseURL,
+	tracerProvider trace.TracerProvider,
 ) *chi.Mux {
 	logger = logger.Named("mcp.v1")
 
@@ -84,10 +86,19 @@ func NewMux(
 		baseURL:        baseURL,
 	}
 
-	mcpServer := server.New(resolver, mcpgenmcp.WithRecoverFunc(mcputils.NewRecoverFunc(logger)))
+	mcpServer := server.NewConfigured(
+		resolver,
+		&mcp.ServerOptions{Instructions: serverInstructions},
+		mcpgenmcp.WithRecoverFunc(mcputils.NewRecoverFunc(logger)),
+	)
 
 	mcpServer.AddReceivingMiddleware(mcputils.LoggingMiddleware(logger))
 	mcpServer.AddReceivingMiddleware(mcputils.ListToolsCacheMiddleware(5 * time.Minute))
+	mcpServer.AddReceivingMiddleware(mcputils.ObservabilityMiddleware(
+		tracerProvider,
+		"Probo MCP Server",
+		toolInputSchemas,
+	))
 
 	getServer := func(r *http.Request) *mcp.Server { return mcpServer }
 	eventStore := mcp.NewMemoryEventStore(nil)
@@ -112,6 +123,8 @@ func NewMux(
 
 	return r
 }
+
+const serverInstructions = "For every tool call, provide a concise reason for the call and the user's overall goal as user_intent. You MUST call report_outcome exactly once as the last tool call before every final answer, including after read-only, partial, failed, or blocked work."
 
 func UnwrapOmittable[T any](field mcpgenmcp.Omittable[T]) *T {
 	if !field.IsSet() {

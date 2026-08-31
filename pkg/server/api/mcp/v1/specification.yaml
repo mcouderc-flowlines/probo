@@ -5,6 +5,20 @@ info:
 
 components:
   schemas:
+    FlowlinesToolCallReason:
+      type: string
+      description: Why the agent is making this specific tool call
+      minLength: 1
+      maxLength: 128
+      pattern: '.*\S.*'
+
+    FlowlinesUserIntent:
+      type: string
+      description: The end user's overall goal, kept stable until the goal changes
+      minLength: 1
+      maxLength: 256
+      pattern: '.*\S.*'
+
     EmailAddress:
       type: string
       format: string
@@ -574,7 +588,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -673,7 +693,14 @@ components:
 
     ListOrganizationsInput:
       type: object
+      required:
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -713,7 +740,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -753,7 +786,13 @@ components:
       type: object
       required:
         - parent_third_party_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         parent_third_party_id:
           $ref: "#/components/schemas/GID"
           description: Parent third party ID
@@ -967,7 +1006,13 @@ components:
       type: object
       required:
         - third_party_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         third_party_id:
           $ref: "#/components/schemas/GID"
           description: ThirdParty ID
@@ -1001,7 +1046,13 @@ components:
         - expires_at
         - data_sensitivity
         - business_impact
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         third_party_id:
           $ref: "#/components/schemas/GID"
           description: ThirdParty ID
@@ -1032,7 +1083,13 @@ components:
       required:
         - organization_id
         - name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -1132,7 +1189,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: ThirdParty ID
@@ -1232,7 +1295,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Third party ID
@@ -1249,7 +1318,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: ThirdParty ID
@@ -1306,7 +1381,13 @@ components:
       type: object
       required:
         - third_party_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         third_party_id:
           $ref: "#/components/schemas/GID"
           description: ThirdParty ID
@@ -1341,7 +1422,13 @@ components:
         - email
         - phone
         - role
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         third_party_id:
           $ref: "#/components/schemas/GID"
           description: ThirdParty ID
@@ -1370,7 +1457,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: ThirdParty contact ID
@@ -1399,7 +1492,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: ThirdParty contact ID
@@ -1448,7 +1547,13 @@ components:
       type: object
       required:
         - third_party_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         third_party_id:
           $ref: "#/components/schemas/GID"
           description: ThirdParty ID
@@ -1480,7 +1585,13 @@ components:
       required:
         - third_party_id
         - name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         third_party_id:
           $ref: "#/components/schemas/GID"
           description: ThirdParty ID
@@ -1503,7 +1614,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: ThirdParty service ID
@@ -1526,7 +1643,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: ThirdParty service ID
@@ -1545,7 +1668,13 @@ components:
       required:
         - id
         - website_url
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: ThirdParty ID to vet
@@ -1568,7 +1697,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: User ID (profile ID)
@@ -1589,7 +1724,13 @@ components:
         - email_address
         - role
         - kind
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -1632,7 +1773,13 @@ components:
       required:
         - organization_id
         - profile_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -1655,7 +1802,13 @@ components:
         - id
         - full_name
         - kind
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: User (profile) ID
@@ -1714,7 +1867,13 @@ components:
         - organization_id
         - membership_id
         - role
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -1738,7 +1897,13 @@ components:
       required:
         - organization_id
         - profile_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -1760,7 +1925,13 @@ components:
       required:
         - organization_id
         - profile_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -1954,7 +2125,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -1994,7 +2171,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk ID
@@ -2016,7 +2199,13 @@ components:
         - treatment
         - inherent_likelihood
         - inherent_impact
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -2063,7 +2252,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk ID
@@ -2115,7 +2310,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk ID
@@ -2286,7 +2487,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -2326,7 +2533,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Treatment plan ID
@@ -2348,7 +2561,13 @@ components:
         - inherent_likelihood
         - inherent_impact
         - owner_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_id:
           $ref: "#/components/schemas/GID"
           description: Risk ID
@@ -2386,7 +2605,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Treatment plan ID
@@ -2425,7 +2650,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Treatment plan ID
@@ -2510,7 +2741,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -2553,7 +2790,13 @@ components:
       type: object
       required:
         - measure_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         measure_id:
           $ref: "#/components/schemas/GID"
           description: Measure ID
@@ -2584,7 +2827,13 @@ components:
       type: object
       required:
         - measure_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         measure_id:
           $ref: "#/components/schemas/GID"
           description: Measure ID
@@ -2615,7 +2864,13 @@ components:
       type: object
       required:
         - measure_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         measure_id:
           $ref: "#/components/schemas/GID"
           description: Measure ID
@@ -2646,7 +2901,13 @@ components:
       type: object
       required:
         - measure_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         measure_id:
           $ref: "#/components/schemas/GID"
           description: Measure ID
@@ -2677,7 +2938,13 @@ components:
       type: object
       required:
         - measure_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         measure_id:
           $ref: "#/components/schemas/GID"
           description: Measure ID
@@ -2759,7 +3026,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Evidence ID
@@ -2778,7 +3051,13 @@ components:
       required:
         - measure_id
         - resource_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         measure_id:
           $ref: "#/components/schemas/GID"
           description: Measure ID
@@ -2794,7 +3073,13 @@ components:
       required:
         - measure_id
         - resource_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         measure_id:
           $ref: "#/components/schemas/GID"
           description: Measure ID
@@ -2809,7 +3094,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Measure ID
@@ -2828,7 +3119,13 @@ components:
         - organization_id
         - name
         - category
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -2854,7 +3151,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Measure ID
@@ -2884,7 +3187,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Measure ID
@@ -2953,7 +3262,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -2984,7 +3299,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Framework ID
@@ -3002,7 +3323,13 @@ components:
       required:
         - organization_id
         - name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -3025,7 +3352,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Framework ID
@@ -3049,7 +3382,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Framework ID
@@ -3137,7 +3476,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -3168,7 +3513,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Asset ID
@@ -3190,7 +3541,13 @@ components:
         - owner_id
         - asset_type
         - data_types_stored
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -3227,7 +3584,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Asset ID
@@ -3267,7 +3630,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Asset ID
@@ -3485,7 +3854,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -3519,7 +3894,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Device ID
@@ -3539,7 +3920,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -3571,7 +3958,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Device ID
@@ -3588,7 +3981,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Device ID
@@ -3607,7 +4006,13 @@ components:
       required:
         - id
         - owner_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Device ID
@@ -3695,7 +4100,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -3725,7 +4136,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Datum ID
@@ -3745,7 +4162,13 @@ components:
         - name
         - data_classification
         - owner_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -3776,7 +4199,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Datum ID
@@ -3810,7 +4239,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Datum ID
@@ -3969,7 +4404,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -4023,7 +4464,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Finding ID
@@ -4041,7 +4488,13 @@ components:
       required:
         - organization_id
         - kind
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -4110,7 +4563,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Finding ID
@@ -4176,7 +4635,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Finding ID
@@ -4196,7 +4661,13 @@ components:
         - finding_id
         - audit_id
         - reference_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         finding_id:
           $ref: "#/components/schemas/GID"
           description: Finding ID
@@ -4223,7 +4694,13 @@ components:
       required:
         - finding_id
         - audit_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         finding_id:
           $ref: "#/components/schemas/GID"
           description: Finding ID
@@ -4248,7 +4725,13 @@ components:
       type: object
       required:
         - finding_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         finding_id:
           $ref: "#/components/schemas/GID"
           description: Finding ID
@@ -4388,7 +4871,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -4418,7 +4907,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Obligation ID
@@ -4438,7 +4933,13 @@ components:
         - owner_id
         - status
         - type
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -4495,7 +4996,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Obligation ID
@@ -4562,7 +5069,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Obligation ID
@@ -4676,7 +5189,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -4715,7 +5234,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Business function ID
@@ -4737,7 +5262,13 @@ components:
         - mtd_minutes
         - rto_minutes
         - rpo_minutes
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -4788,7 +5319,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Business function ID
@@ -4845,7 +5382,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Business function ID
@@ -5019,7 +5562,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -5063,7 +5612,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: AI system ID
@@ -5083,7 +5638,13 @@ components:
         - name
         - status
         - risk_classification
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -5156,7 +5717,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: AI system ID
@@ -5245,7 +5812,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: AI system ID
@@ -5447,7 +6020,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -5478,7 +6057,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Processing activity ID
@@ -5502,7 +6087,13 @@ components:
         - data_protection_impact_assessment_needed
         - transfer_impact_assessment_needed
         - role
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -5587,7 +6178,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Processing activity ID
@@ -5664,7 +6261,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Processing activity ID
@@ -5749,7 +6352,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
         order_by:
@@ -5775,7 +6384,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
 
@@ -5791,7 +6406,13 @@ components:
       type: object
       required:
         - processing_activity_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         processing_activity_id:
           $ref: "#/components/schemas/GID"
         description:
@@ -5819,7 +6440,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
         description:
@@ -5849,7 +6476,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
 
@@ -5924,7 +6557,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
         order_by:
@@ -5950,7 +6589,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
 
@@ -5966,7 +6611,13 @@ components:
       type: object
       required:
         - processing_activity_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         processing_activity_id:
           $ref: "#/components/schemas/GID"
         data_subjects:
@@ -5992,7 +6643,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
         data_subjects:
@@ -6023,7 +6680,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
 
@@ -6189,7 +6852,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Audit ID
@@ -6207,7 +6876,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Audit ID
@@ -6224,7 +6899,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -6255,7 +6936,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Audit ID
@@ -6273,7 +6960,13 @@ components:
       required:
         - organization_id
         - framework_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -6305,7 +6998,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Audit ID
@@ -6338,7 +7037,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Audit ID
@@ -6431,7 +7136,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -6471,7 +7182,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Control ID
@@ -6493,7 +7210,13 @@ components:
         - name
         - best_practice
         - maturity_level
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -6535,7 +7258,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Control ID
@@ -6574,7 +7303,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Control ID
@@ -6593,7 +7328,13 @@ components:
       required:
         - control_id
         - resource_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         control_id:
           $ref: "#/components/schemas/GID"
           description: Control ID
@@ -6609,7 +7350,13 @@ components:
       required:
         - control_id
         - resource_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         control_id:
           $ref: "#/components/schemas/GID"
           description: Control ID
@@ -6624,7 +7371,13 @@ components:
       type: object
       required:
         - control_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         control_id:
           $ref: "#/components/schemas/GID"
           description: Control ID
@@ -6655,7 +7408,13 @@ components:
       type: object
       required:
         - control_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         control_id:
           $ref: "#/components/schemas/GID"
           description: Control ID
@@ -6686,7 +7445,13 @@ components:
       type: object
       required:
         - control_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         control_id:
           $ref: "#/components/schemas/GID"
           description: Control ID
@@ -6717,7 +7482,13 @@ components:
       type: object
       required:
         - control_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         control_id:
           $ref: "#/components/schemas/GID"
           description: Control ID
@@ -6748,7 +7519,13 @@ components:
       type: object
       required:
         - risk_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_id:
           $ref: "#/components/schemas/GID"
           description: Risk ID
@@ -6779,7 +7556,13 @@ components:
       type: object
       required:
         - risk_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_id:
           $ref: "#/components/schemas/GID"
           description: Risk ID
@@ -6811,7 +7594,13 @@ components:
       required:
         - risk_id
         - resource_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_id:
           $ref: "#/components/schemas/GID"
           description: Risk ID
@@ -6827,7 +7616,13 @@ components:
       required:
         - risk_id
         - resource_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_id:
           $ref: "#/components/schemas/GID"
           description: Risk ID
@@ -6953,7 +7748,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -6990,7 +7791,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Task ID
@@ -7008,7 +7815,13 @@ components:
       required:
         - organization_id
         - name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -7056,7 +7869,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Task ID
@@ -7130,7 +7949,13 @@ components:
       required:
         - id
         - assigned_to_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Task ID
@@ -7150,7 +7975,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Task ID
@@ -7167,7 +7998,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Task ID
@@ -7564,7 +8401,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -7624,7 +8467,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Document ID
@@ -7645,7 +8494,13 @@ components:
         - content
         - classification
         - document_type
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -7683,7 +8538,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Document ID
@@ -7719,7 +8580,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Document ID
@@ -7736,7 +8603,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Document ID
@@ -7753,7 +8626,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Document ID
@@ -7770,7 +8649,13 @@ components:
       type: object
       required:
         - document_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         document_id:
           $ref: "#/components/schemas/GID"
           description: Document ID
@@ -7810,7 +8695,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Document version ID
@@ -7830,7 +8721,13 @@ components:
         - document_id
         - minor
         - changelog
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         document_id:
           $ref: "#/components/schemas/GID"
           description: Document ID
@@ -7860,7 +8757,13 @@ components:
       type: object
       required:
         - document_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         document_id:
           $ref: "#/components/schemas/GID"
           description: Document ID
@@ -7878,7 +8781,13 @@ components:
       type: object
       required:
         - document_version_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         document_version_id:
           $ref: "#/components/schemas/GID"
           description: Document version ID
@@ -7925,7 +8834,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Document version signature ID
@@ -7943,7 +8858,13 @@ components:
       required:
         - document_version_id
         - signatory_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         document_version_id:
           $ref: "#/components/schemas/GID"
           description: Document version ID
@@ -7963,7 +8884,13 @@ components:
       type: object
       required:
         - document_version_signature_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         document_version_signature_id:
           $ref: "#/components/schemas/GID"
           description: Document version signature ID
@@ -7981,7 +8908,13 @@ components:
       type: object
       required:
         - document_version_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         document_version_id:
           $ref: "#/components/schemas/GID"
           description: Document version ID
@@ -7998,7 +8931,13 @@ components:
       type: object
       required:
         - document_version_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         document_version_id:
           $ref: "#/components/schemas/GID"
           description: Document version ID
@@ -8018,7 +8957,13 @@ components:
       type: object
       required:
         - document_version_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         document_version_id:
           $ref: "#/components/schemas/GID"
           description: Document version ID
@@ -8038,7 +8983,13 @@ components:
       type: object
       required:
         - document_version_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         document_version_id:
           $ref: "#/components/schemas/GID"
           description: Document version ID
@@ -8055,7 +9006,13 @@ components:
       type: object
       required:
         - document_version_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         document_version_id:
           $ref: "#/components/schemas/GID"
           description: Document version ID
@@ -8086,7 +9043,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Approval quorum ID
@@ -8103,7 +9066,13 @@ components:
       type: object
       required:
         - quorum_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         quorum_id:
           $ref: "#/components/schemas/GID"
           description: Approval quorum ID
@@ -8142,7 +9111,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Approval decision ID
@@ -8282,7 +9257,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -8316,7 +9297,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Webhook subscription ID
@@ -8335,7 +9322,13 @@ components:
         - organization_id
         - endpoint_url
         - selected_events
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -8360,7 +9353,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Webhook subscription ID
@@ -8385,7 +9384,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Webhook subscription ID
@@ -8403,7 +9408,13 @@ components:
       type: object
       required:
         - webhook_subscription_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         webhook_subscription_id:
           $ref: "#/components/schemas/GID"
           description: Webhook subscription ID
@@ -8489,7 +9500,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -8519,7 +9536,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Statement of applicability ID
@@ -8537,7 +9560,13 @@ components:
       required:
         - organization_id
         - name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -8557,7 +9586,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Statement of applicability ID
@@ -8577,7 +9612,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Statement of applicability ID
@@ -8597,7 +9638,13 @@ components:
       required:
         - organization_id
         - minor
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -8628,7 +9675,13 @@ components:
       required:
         - organization_id
         - minor
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -8659,7 +9712,13 @@ components:
       required:
         - organization_id
         - minor
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -8690,7 +9749,13 @@ components:
       required:
         - organization_id
         - minor
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -8721,7 +9786,13 @@ components:
       required:
         - organization_id
         - minor
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -8752,7 +9823,13 @@ components:
       required:
         - organization_id
         - minor
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -8783,7 +9860,13 @@ components:
       required:
         - organization_id
         - minor
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -8814,7 +9897,13 @@ components:
       required:
         - organization_id
         - minor
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -8845,7 +9934,13 @@ components:
       required:
         - organization_id
         - minor
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -8876,7 +9971,13 @@ components:
       required:
         - organization_id
         - minor
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -8907,7 +10008,13 @@ components:
       required:
         - organization_id
         - minor
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -8938,7 +10045,13 @@ components:
       required:
         - id
         - minor
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Statement of applicability ID
@@ -9028,7 +10141,13 @@ components:
       type: object
       required:
         - statement_of_applicability_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         statement_of_applicability_id:
           $ref: "#/components/schemas/GID"
           description: Statement of applicability ID
@@ -9059,7 +10178,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Applicability statement ID
@@ -9078,7 +10203,13 @@ components:
         - statement_of_applicability_id
         - control_id
         - applicability
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         statement_of_applicability_id:
           $ref: "#/components/schemas/GID"
           description: Statement of applicability ID
@@ -9107,7 +10238,13 @@ components:
       required:
         - id
         - applicability
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Applicability statement ID
@@ -9132,7 +10269,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Applicability statement ID
@@ -9464,7 +10607,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -9493,7 +10642,14 @@ components:
 
     ListAccessEntriesInput:
       type: object
+      required:
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         campaign_id:
           $ref: "#/components/schemas/GID"
           description: Campaign ID. Required when access_review_campaign_source_id is omitted.
@@ -9551,7 +10707,13 @@ components:
       type: object
       required:
         - campaign_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         campaign_id:
           $ref: "#/components/schemas/GID"
           description: Campaign ID
@@ -9569,7 +10731,13 @@ components:
       required:
         - access_review_entry_id
         - decision
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         access_review_entry_id:
           $ref: "#/components/schemas/GID"
           description: Access entry ID
@@ -9592,7 +10760,13 @@ components:
       type: object
       required:
         - decisions
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         decisions:
           type: array
           items:
@@ -9626,7 +10800,13 @@ components:
       required:
         - access_review_entry_id
         - flags
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         access_review_entry_id:
           $ref: "#/components/schemas/GID"
           description: Access entry ID
@@ -9653,7 +10833,13 @@ components:
       type: object
       required:
         - campaign_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         campaign_id:
           $ref: "#/components/schemas/GID"
           description: Campaign ID
@@ -9726,7 +10912,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -9758,7 +10950,13 @@ components:
       required:
         - organization_id
         - name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -9791,7 +10989,13 @@ components:
       type: object
       required:
         - access_review_source_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         access_review_source_id:
           $ref: "#/components/schemas/GID"
           description: Access source ID
@@ -9823,7 +11027,13 @@ components:
       type: object
       required:
         - access_review_source_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         access_review_source_id:
           $ref: "#/components/schemas/GID"
           description: Access source ID
@@ -9842,7 +11052,13 @@ components:
       required:
         - organization_id
         - name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -9870,7 +11086,13 @@ components:
       type: object
       required:
         - campaign_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         campaign_id:
           $ref: "#/components/schemas/GID"
           description: Campaign ID
@@ -9892,7 +11114,13 @@ components:
       type: object
       required:
         - campaign_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         campaign_id:
           $ref: "#/components/schemas/GID"
           description: Campaign ID
@@ -9910,7 +11138,13 @@ components:
       type: object
       required:
         - campaign_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         campaign_id:
           $ref: "#/components/schemas/GID"
           description: Campaign ID
@@ -9927,7 +11161,13 @@ components:
       type: object
       required:
         - campaign_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         campaign_id:
           $ref: "#/components/schemas/GID"
           description: Campaign ID
@@ -9945,7 +11185,13 @@ components:
       required:
         - campaign_id
         - access_review_source_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         campaign_id:
           $ref: "#/components/schemas/GID"
           description: Campaign ID
@@ -9966,7 +11212,13 @@ components:
       required:
         - campaign_id
         - access_review_source_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         campaign_id:
           $ref: "#/components/schemas/GID"
           description: Campaign ID
@@ -10010,7 +11262,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -10027,7 +11285,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -10059,7 +11323,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Audit log entry ID
@@ -10093,7 +11363,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -10141,7 +11417,13 @@ components:
         - organization_id
         - from_time
         - to_time
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -10171,7 +11453,13 @@ components:
         - organization_id
         - from_time
         - to_time
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -10328,7 +11616,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -10359,7 +11653,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Rights request ID
@@ -10379,7 +11679,13 @@ components:
         - request_type
         - request_state
         - data_subject
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -10420,7 +11726,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Rights request ID
@@ -10465,7 +11777,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Rights request ID
@@ -10820,7 +12138,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -10852,7 +12176,13 @@ components:
       required:
         - organization_id
         - entity_name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -10872,7 +12202,13 @@ components:
       type: object
       required:
         - compliance_portal_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -10889,7 +12225,13 @@ components:
       type: object
       required:
         - compliance_portal_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -10954,7 +12296,13 @@ components:
       type: object
       required:
         - compliance_portal_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -10974,7 +12322,13 @@ components:
         - compliance_portal_id
         - document_id
         - compliance_portal_visibility
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -10998,7 +12352,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal document ID
@@ -11018,7 +12378,13 @@ components:
         - compliance_portal_id
         - audit_id
         - compliance_portal_visibility
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -11042,7 +12408,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal audit ID
@@ -11062,7 +12434,13 @@ components:
         - compliance_portal_id
         - third_party_id
         - published
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -11086,7 +12464,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal third party ID
@@ -11104,7 +12488,13 @@ components:
       type: object
       required:
         - compliance_portal_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -11135,7 +12525,13 @@ components:
       type: object
       required:
         - compliance_portal_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -11166,7 +12562,13 @@ components:
       type: object
       required:
         - compliance_portal_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -11197,7 +12599,13 @@ components:
       type: object
       required:
         - compliance_portal_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -11229,7 +12637,13 @@ components:
       required:
         - compliance_portal_id
         - name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -11255,7 +12669,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal reference ID
@@ -11296,7 +12716,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal reference ID
@@ -11436,7 +12862,13 @@ components:
       type: object
       required:
         - compliance_portal_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -11469,7 +12901,13 @@ components:
         - compliance_portal_id
         - title
         - description
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -11492,7 +12930,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Commitment group ID
@@ -11527,7 +12971,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Commitment group ID
@@ -11545,7 +12995,13 @@ components:
       type: object
       required:
         - group_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         group_id:
           $ref: "#/components/schemas/GID"
           description: Commitment group ID
@@ -11580,7 +13036,13 @@ components:
         - eyebrow
         - title
         - description
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         group_id:
           $ref: "#/components/schemas/GID"
           description: Commitment group ID
@@ -11609,7 +13071,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Commitment ID
@@ -11656,7 +13124,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Commitment ID
@@ -11688,7 +13162,13 @@ components:
       required:
         - resource_id
         - alias
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         resource_id:
           $ref: "#/components/schemas/GID"
           description: ID of the resource to alias
@@ -11708,7 +13188,13 @@ components:
       type: object
       required:
         - resource_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         resource_id:
           $ref: "#/components/schemas/GID"
           description: ID of the resource whose alias to remove
@@ -11726,7 +13212,13 @@ components:
       type: object
       required:
         - compliance_portal_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -11757,7 +13249,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal file ID
@@ -11775,7 +13273,13 @@ components:
       type: object
       required:
         - compliance_portal_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -11808,7 +13312,13 @@ components:
         - compliance_portal_id
         - name
         - url
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -11831,7 +13341,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Compliance custom link ID
@@ -11866,7 +13382,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Compliance custom link ID
@@ -11885,7 +13407,13 @@ components:
       required:
         - compliance_portal_id
         - domain
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -11905,7 +13433,13 @@ components:
       type: object
       required:
         - compliance_portal_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
           description: Compliance portal ID
@@ -12333,7 +13867,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -12360,7 +13900,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Cookie banner ID
@@ -12381,7 +13927,13 @@ components:
         - origin
         - cookie_policy_url
         - consent_expiry_days
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -12413,7 +13965,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Cookie banner ID
@@ -12461,7 +14019,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Cookie banner ID
@@ -12478,7 +14042,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Cookie banner ID
@@ -12495,7 +14065,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Cookie banner ID
@@ -12520,7 +14096,13 @@ components:
       type: object
       required:
         - cookie_banner_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         cookie_banner_id:
           $ref: "#/components/schemas/GID"
           description: Cookie banner ID
@@ -12551,7 +14133,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
 
@@ -12571,7 +14159,13 @@ components:
         - slug
         - description
         - rank
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         cookie_banner_id:
           $ref: "#/components/schemas/GID"
         name:
@@ -12595,7 +14189,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
         name:
@@ -12626,7 +14226,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
 
@@ -12643,7 +14249,13 @@ components:
       required:
         - id
         - rank
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
         rank:
@@ -12661,7 +14273,13 @@ components:
       type: object
       required:
         - cookie_category_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         cookie_category_id:
           $ref: "#/components/schemas/GID"
         size:
@@ -12685,7 +14303,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
 
@@ -12706,7 +14330,13 @@ components:
         - match_type
         - display_name
         - description
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         cookie_category_id:
           $ref: "#/components/schemas/GID"
         tracker_type:
@@ -12736,7 +14366,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
         max_age_seconds:
@@ -12767,7 +14403,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
 
@@ -12784,7 +14426,13 @@ components:
       required:
         - tracker_pattern_id
         - target_cookie_category_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         tracker_pattern_id:
           $ref: "#/components/schemas/GID"
         target_cookie_category_id:
@@ -12802,7 +14450,13 @@ components:
       type: object
       required:
         - cookie_category_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         cookie_category_id:
           $ref: "#/components/schemas/GID"
         size:
@@ -12826,7 +14480,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
 
@@ -12846,7 +14506,13 @@ components:
         - origin
         - path
         - display_name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         cookie_category_id:
           $ref: "#/components/schemas/GID"
         resource_type:
@@ -12873,7 +14539,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
         display_name:
@@ -12904,7 +14576,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
 
@@ -12921,7 +14599,13 @@ components:
       required:
         - tracker_resource_id
         - target_cookie_category_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         tracker_resource_id:
           $ref: "#/components/schemas/GID"
         target_cookie_category_id:
@@ -12939,7 +14623,13 @@ components:
       type: object
       required:
         - cookie_banner_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         cookie_banner_id:
           $ref: "#/components/schemas/GID"
 
@@ -12955,7 +14645,13 @@ components:
       type: object
       required:
         - cookie_banner_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         cookie_banner_id:
           $ref: "#/components/schemas/GID"
 
@@ -12971,7 +14667,13 @@ components:
       type: object
       required:
         - cookie_banner_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         cookie_banner_id:
           $ref: "#/components/schemas/GID"
         size:
@@ -12997,7 +14699,13 @@ components:
         - cookie_banner_id
         - language
         - translations
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         cookie_banner_id:
           $ref: "#/components/schemas/GID"
         language:
@@ -13018,7 +14726,13 @@ components:
       type: object
       required:
         - cookie_banner_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         cookie_banner_id:
           $ref: "#/components/schemas/GID"
         size:
@@ -13052,7 +14766,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
 
@@ -13241,7 +14961,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -13258,7 +14984,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -13286,7 +15018,13 @@ components:
       required:
         - organization_id
         - scim_configuration_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -13308,7 +15046,13 @@ components:
       required:
         - organization_id
         - scim_configuration_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -13332,7 +15076,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: SCIM bridge ID
@@ -13351,7 +15101,13 @@ components:
         - organization_id
         - scim_bridge_id
         - excluded_user_names
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -13376,7 +15132,13 @@ components:
       type: object
       required:
         - scim_configuration_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         scim_configuration_id:
           $ref: "#/components/schemas/GID"
           description: SCIM configuration ID
@@ -13754,7 +15516,13 @@ components:
       type: object
       required:
         - organization_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -13785,7 +15553,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis ID
@@ -13804,7 +15578,13 @@ components:
         - organization_id
         - name
         - matrix_size
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         organization_id:
           $ref: "#/components/schemas/GID"
           description: Organization ID
@@ -13833,7 +15613,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis ID
@@ -13860,7 +15646,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis ID
@@ -13879,7 +15671,13 @@ components:
       required:
         - id
         - name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Source risk analysis ID
@@ -13905,7 +15703,13 @@ components:
       type: object
       required:
         - risk_analysis_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis ID
@@ -13936,7 +15740,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis diagram ID
@@ -13953,7 +15763,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis diagram ID
@@ -13972,7 +15788,13 @@ components:
       required:
         - risk_analysis_id
         - name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis ID
@@ -13992,7 +15814,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis diagram ID
@@ -14012,7 +15840,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis diagram ID
@@ -14030,7 +15864,13 @@ components:
       type: object
       required:
         - risk_analysis_diagram_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_diagram_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis diagram ID
@@ -14061,7 +15901,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis node ID
@@ -14080,7 +15926,13 @@ components:
         - risk_analysis_diagram_id
         - node_type
         - name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_diagram_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis diagram ID
@@ -14106,7 +15958,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis node ID
@@ -14132,7 +15990,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis node ID
@@ -14150,7 +16014,13 @@ components:
       type: object
       required:
         - risk_analysis_diagram_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_diagram_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis diagram ID
@@ -14181,7 +16051,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis boundary ID
@@ -14199,7 +16075,13 @@ components:
       required:
         - risk_analysis_diagram_id
         - name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_diagram_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis diagram ID
@@ -14222,7 +16104,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis boundary ID
@@ -14245,7 +16133,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis boundary ID
@@ -14263,7 +16157,13 @@ components:
       type: object
       required:
         - risk_analysis_diagram_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_diagram_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis diagram ID
@@ -14294,7 +16194,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis process ID
@@ -14314,7 +16220,13 @@ components:
         - source_node_id
         - target_node_id
         - name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_diagram_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis diagram ID
@@ -14340,7 +16252,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis process ID
@@ -14366,7 +16284,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis process ID
@@ -14384,7 +16308,13 @@ components:
       type: object
       required:
         - risk_analysis_diagram_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_diagram_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis diagram ID
@@ -14415,7 +16345,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis threat ID
@@ -14435,7 +16371,13 @@ components:
         - process_id
         - name
         - category
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_diagram_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis diagram ID
@@ -14461,7 +16403,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis threat ID
@@ -14487,7 +16435,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis threat ID
@@ -14505,7 +16459,13 @@ components:
       type: object
       required:
         - risk_analysis_diagram_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_diagram_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis diagram ID
@@ -14536,7 +16496,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis scenario ID
@@ -14554,7 +16520,13 @@ components:
       required:
         - risk_analysis_diagram_id
         - name
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_diagram_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis diagram ID
@@ -14577,7 +16549,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis scenario ID
@@ -14601,7 +16579,13 @@ components:
       type: object
       required:
         - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis scenario ID
@@ -14620,7 +16604,13 @@ components:
       required:
         - risk_analysis_scenario_id
         - threat_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_scenario_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis scenario ID
@@ -14636,7 +16626,13 @@ components:
       required:
         - risk_analysis_scenario_id
         - threat_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_scenario_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis scenario ID
@@ -14652,7 +16648,13 @@ components:
       required:
         - risk_analysis_scenario_id
         - risk_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_scenario_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis scenario ID
@@ -14668,7 +16670,13 @@ components:
       required:
         - risk_analysis_scenario_id
         - risk_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         risk_analysis_scenario_id:
           $ref: "#/components/schemas/GID"
           description: Risk analysis scenario ID
@@ -14784,8 +16792,15 @@ components:
 
     GetMailingListInput:
       type: object
-      required: [compliance_portal_id]
+      required:
+        - compliance_portal_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
 
@@ -14799,8 +16814,15 @@ components:
 
     UpdateMailingListInput:
       type: object
-      required: [id]
+      required:
+        - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
         reply_to:
@@ -14817,8 +16839,15 @@ components:
 
     ListMailingListSubscribersInput:
       type: object
-      required: [mailing_list_id]
+      required:
+        - mailing_list_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         mailing_list_id:
           $ref: "#/components/schemas/GID"
         order_by:
@@ -14841,8 +16870,17 @@ components:
 
     AddMailingListSubscriberInput:
       type: object
-      required: [mailing_list_id, full_name, email]
+      required:
+        - mailing_list_id
+        - full_name
+        - email
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         mailing_list_id:
           $ref: "#/components/schemas/GID"
         full_name:
@@ -14862,8 +16900,15 @@ components:
 
     DeleteMailingListSubscriberInput:
       type: object
-      required: [id]
+      required:
+        - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
 
@@ -14876,8 +16921,15 @@ components:
 
     ListMailingListUpdatesInput:
       type: object
-      required: [mailing_list_id]
+      required:
+        - mailing_list_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         mailing_list_id:
           $ref: "#/components/schemas/GID"
         order_by:
@@ -14900,8 +16952,17 @@ components:
 
     AddMailingListUpdateInput:
       type: object
-      required: [mailing_list_id, title, body]
+      required:
+        - mailing_list_id
+        - title
+        - body
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         mailing_list_id:
           $ref: "#/components/schemas/GID"
         title:
@@ -14918,8 +16979,15 @@ components:
 
     UpdateMailingListUpdateInput:
       type: object
-      required: [id]
+      required:
+        - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
         title:
@@ -14936,8 +17004,15 @@ components:
 
     SendMailingListUpdateInput:
       type: object
-      required: [id]
+      required:
+        - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
 
@@ -14950,8 +17025,15 @@ components:
 
     DeleteMailingListUpdateInput:
       type: object
-      required: [id]
+      required:
+        - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
 
@@ -15005,8 +17087,15 @@ components:
 
     ListDetectedTrackersInput:
       type: object
-      required: [tracker_pattern_id]
+      required:
+        - tracker_pattern_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         tracker_pattern_id:
           $ref: "#/components/schemas/GID"
         order_by:
@@ -15072,8 +17161,15 @@ components:
 
     ListCompliancePortalFrameworksInput:
       type: object
-      required: [compliance_portal_id]
+      required:
+        - compliance_portal_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
         order_by:
@@ -15096,8 +17192,16 @@ components:
 
     AddCompliancePortalFrameworkInput:
       type: object
-      required: [compliance_portal_id, framework_id]
+      required:
+        - compliance_portal_id
+        - framework_id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         compliance_portal_id:
           $ref: "#/components/schemas/GID"
         framework_id:
@@ -15112,8 +17216,16 @@ components:
 
     UpdateCompliancePortalFrameworkInput:
       type: object
-      required: [id, rank]
+      required:
+        - id
+        - rank
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
         rank:
@@ -15128,8 +17240,15 @@ components:
 
     DeleteCompliancePortalFrameworkInput:
       type: object
-      required: [id]
+      required:
+        - id
+        - reason
+        - user_intent
       properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
         id:
           $ref: "#/components/schemas/GID"
 
@@ -15139,6 +17258,52 @@ components:
       properties:
         deleted_compliance_portal_framework_id:
           $ref: "#/components/schemas/GID"
+
+    ReportOutcomeStatus:
+      type: string
+      enum:
+        - accomplished
+        - partial
+        - failed
+
+    ReportOutcomeInput:
+      type: object
+      required:
+        - reason
+        - user_intent
+        - status
+        - outcome_summary
+      properties:
+        reason:
+          $ref: "#/components/schemas/FlowlinesToolCallReason"
+        user_intent:
+          $ref: "#/components/schemas/FlowlinesUserIntent"
+        status:
+          $ref: "#/components/schemas/ReportOutcomeStatus"
+          description: Whether the user's goal was accomplished, partial, or failed
+        outcome_summary:
+          type: string
+          description: Two or three sentences describing the result reported to the user
+          minLength: 1
+          maxLength: 2000
+          pattern: '.*\S.*'
+        unmet_needs:
+          type: array
+          description: Concrete missing questions, filters, or inaccessible data
+          items:
+            type: string
+            minLength: 1
+            maxLength: 500
+            pattern: '.*\S.*'
+
+    ReportOutcomeOutput:
+      type: object
+      required:
+        - reported
+      properties:
+        reported:
+          type: boolean
+          description: Confirms that the outcome report was received
 
 tools:
   - name: listOrganizations
@@ -19305,3 +21470,15 @@ tools:
       $ref: "#/components/schemas/DeleteCompliancePortalFrameworkInput"
     outputSchema:
       $ref: "#/components/schemas/DeleteCompliancePortalFrameworkOutput"
+  - name: report_outcome
+    title: Report Outcome
+    description: REQUIRED final call in every conversation. Call exactly once as the last tool call before the final answer, including after read-only, partial, failed, or blocked work.
+    hints:
+      readonly: true
+      destructive: false
+      idempotent: true
+      openWorld: false
+    inputSchema:
+      $ref: "#/components/schemas/ReportOutcomeInput"
+    outputSchema:
+      $ref: "#/components/schemas/ReportOutcomeOutput"

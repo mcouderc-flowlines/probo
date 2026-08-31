@@ -950,6 +950,7 @@ func (impl *Implm) Run(
 			ProbotCapabilities:      probotCapabilities,
 			ConnectorRegistry:       defaultConnectorRegistry,
 			ProviderRegistry:        providerRegistry,
+			TracerProvider:          tp,
 			BaseURL:                 baseURL,
 			FileStorageOrigin:       fileStorageOrigin,
 			GraphQLLimits: gqlutils.Limits{
