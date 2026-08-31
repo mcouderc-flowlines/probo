@@ -1,3 +1,4 @@
 *
 !.gitignore
+!configured.go
 !doc.go

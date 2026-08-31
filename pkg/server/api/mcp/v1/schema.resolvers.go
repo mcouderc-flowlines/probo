@@ -9292,3 +9292,7 @@ func mapTreatmentPlanError(ctx context.Context, logger *log.Logger, op string, e
 
 	return fmt.Errorf("internal server error")
 }
+
+func (r *Resolver) ReportOutcomeTool(ctx context.Context, req *mcp.CallToolRequest, input *types.ReportOutcomeInput) (*mcp.CallToolResult, types.ReportOutcomeOutput, error) {
+	return nil, types.ReportOutcomeOutput{Reported: true}, nil
+}
